@@ -1,0 +1,70 @@
+[
+  {
+    "id": "core-001-pricing-case",
+    "title": "Pricing request for 25 seats - Acme",
+    "status": "open",
+    "parties": [
+      { "id": "p1", "role": "customer", "name": "Buyer One", "email": "buyer@acme.example" },
+      { "id": "p2", "role": "sales", "name": "Asha Sales", "email": "asha@inboxops.test" }
+    ],
+    "events": [
+      {
+        "id": "e001",
+        "type": "email",
+        "timestamp": "2026-07-03T09:30:00.000Z",
+        "from": "buyer@acme.example",
+        "to": ["asha@inboxops.test"],
+        "subject": "Pricing for 25 seats",
+        "body": "Hi Asha, we are evaluating for our sales team. Can you share pricing for 25 seats?",
+        "evidenceRefs": [{ "sourceType": "event", "sourceId": "e001" }]
+      }
+    ],
+    "artifacts": [],
+    "extractedFacts": [
+      { "key": "seats_requested", "value": 25, "evidenceRefs": [{ "sourceType": "event", "sourceId": "e001" }] },
+      { "key": "intent", "value": "request_pricing", "evidenceRefs": [{ "sourceType": "event", "sourceId": "e001" }] }
+    ],
+    "timeline": [
+      { "at": "2026-07-03T09:30:00.000Z", "kind": "customer_request", "summary": "Pricing requested for 25 seats", "evidenceRefs": [{ "sourceType": "event", "sourceId": "e001" }] }
+    ],
+    "createdAt": "2026-07-03T12:00:00.000Z",
+    "updatedAt": "2026-07-03T12:00:00.000Z"
+  },
+  {
+    "id": "core-002-delivery-mismatch",
+    "title": "Delivery timeline mismatch on rollout",
+    "status": "exception",
+    "parties": [
+      { "id": "p3", "role": "ops", "name": "Dev Ops", "email": "dev@inboxops.test" },
+      { "id": "p4", "role": "customer", "name": "Client Ops", "email": "opslead@client.example" }
+    ],
+    "events": [
+      {
+        "id": "e002",
+        "type": "email",
+        "timestamp": "2026-07-03T07:00:00.000Z",
+        "from": "opslead@client.example",
+        "to": ["support@inboxops.test"],
+        "subject": "Delivery timeline for rollout",
+        "body": "Can you confirm the delivery timeline for the shared inbox rollout? We were told end of month.",
+        "evidenceRefs": [{ "sourceType": "event", "sourceId": "e002" }]
+      }
+    ],
+    "artifacts": [
+      {
+        "id": "a001",
+        "type": "email_thread",
+        "name": "internal-promise",
+        "extractedFields": { "promised_date": "2026-07-25" },
+        "evidenceRefs": [{ "sourceType": "artifact", "sourceId": "a001", "field": "promised_date" }]
+      }
+    ],
+    "extractedFacts": [
+      { "key": "customer_expected_date", "value": "end of month", "evidenceRefs": [{ "sourceType": "event", "sourceId": "e002" }] },
+      { "key": "internal_promise", "value": "2026-07-25", "evidenceRefs": [{ "sourceType": "artifact", "sourceId": "a001" }] }
+    ],
+    "timeline": [],
+    "createdAt": "2026-07-03T12:00:00.000Z",
+    "updatedAt": "2026-07-03T12:00:00.000Z"
+  }
+]

@@ -1,0 +1,162 @@
+[
+  {
+    "id": "fx-001-pricing-lead",
+    "now": "2026-07-03T12:00:00.000Z",
+    "participants": { "internalDomains": ["inboxops.test"], "users": [{ "name": "Asha Sales", "email": "asha@inboxops.test", "role": "sales" }, { "name": "Dev Ops", "email": "dev@inboxops.test", "role": "ops" }, { "name": "Fin Lead", "email": "fin@inboxops.test", "role": "finance" }] },
+    "messages": [{ "id": "m001", "threadId": "t001", "subject": "Pricing for 25 seats", "fromEmail": "buyer@acme.example", "fromName": "Buyer One", "to": ["sales@inboxops.test"], "cc": [], "bodyText": "Hi Asha, we are evaluating InboxOps for our sales team. Can you share pricing for 25 seats?", "sentAt": "2026-07-03T09:30:00.000Z", "receivedAt": "2026-07-03T09:30:10.000Z", "hasAttachments": false }],
+    "expected": { "category": "pricing_request", "intent": "request_pricing", "urgency": "medium", "requiresReply": true, "ownerRole": "sales", "ambiguityRisk": false, "nextAction": "sales_reply_with_pricing", "slaStatus": "open", "draftType": "needs_input" },
+    "notes": "New sales lead asking pricing; pricing must not be invented."
+  },
+  {
+    "id": "fx-002-demo-lead",
+    "now": "2026-07-03T12:00:00.000Z",
+    "participants": { "internalDomains": ["inboxops.test"], "users": [{ "name": "Asha Sales", "email": "asha@inboxops.test", "role": "sales" }] },
+    "messages": [{ "id": "m002", "threadId": "t002", "subject": "Demo request this week", "fromEmail": "vp@northstar.example", "fromName": "VP Revenue", "to": ["sales@inboxops.test"], "cc": [], "bodyText": "Hello Asha, could we schedule a demo this week for our customer success inbox?", "sentAt": "2026-07-03T10:20:00.000Z", "receivedAt": "2026-07-03T10:20:08.000Z", "hasAttachments": false }],
+    "expected": { "category": "sales_lead", "intent": "request_demo", "urgency": "medium", "requiresReply": true, "ownerRole": "sales", "ambiguityRisk": false, "nextAction": "schedule_demo", "slaStatus": "open", "draftType": "customer_reply" },
+    "notes": "Sales lead asking for demo."
+  },
+  {
+    "id": "fx-003-delivery-timeline",
+    "now": "2026-07-03T12:00:00.000Z",
+    "participants": { "internalDomains": ["inboxops.test"], "users": [{ "name": "Dev Ops", "email": "dev@inboxops.test", "role": "ops" }, { "name": "Asha Sales", "email": "asha@inboxops.test", "role": "sales" }] },
+    "messages": [{ "id": "m003", "threadId": "t003", "subject": "Delivery timeline for rollout", "fromEmail": "opslead@client.example", "fromName": "Client Ops", "to": ["support@inboxops.test"], "cc": ["asha@inboxops.test"], "bodyText": "Can you confirm the delivery timeline for the shared inbox rollout?", "sentAt": "2026-07-03T07:00:00.000Z", "receivedAt": "2026-07-03T07:00:10.000Z", "hasAttachments": false }],
+    "expected": { "category": "delivery_or_operations", "intent": "ask_delivery_timeline", "urgency": "medium", "requiresReply": true, "ownerRole": "ops", "ambiguityRisk": false, "nextAction": "get_delivery_date", "slaStatus": "open", "draftType": "needs_input" },
+    "notes": "Ops must provide delivery date."
+  },
+  {
+    "id": "fx-004-complaint",
+    "now": "2026-07-03T12:00:00.000Z",
+    "participants": { "internalDomains": ["inboxops.test"], "users": [{ "name": "Cora Support", "email": "cora@inboxops.test", "role": "support" }] },
+    "messages": [{ "id": "m004", "threadId": "t004", "subject": "Serious complaint about missed replies", "fromEmail": "admin@customer.example", "fromName": "Customer Admin", "to": ["support@inboxops.test"], "cc": [], "bodyText": "This is unacceptable. We have a serious complaint and need escalation today.", "sentAt": "2026-07-03T08:30:00.000Z", "receivedAt": "2026-07-03T08:30:10.000Z", "hasAttachments": false }],
+    "expected": { "category": "complaint", "intent": "complaint_escalation", "urgency": "critical", "requiresReply": true, "ownerRole": "support", "ambiguityRisk": false, "nextAction": "escalate_complaint", "slaStatus": "overdue", "draftType": "customer_reply" },
+    "notes": "Complaint overdue after 2h SLA."
+  },
+  {
+    "id": "fx-005-any-update",
+    "now": "2026-07-03T12:00:00.000Z",
+    "participants": { "internalDomains": ["inboxops.test"], "users": [{ "name": "Cora Support", "email": "cora@inboxops.test", "role": "support" }] },
+    "messages": [{ "id": "m005", "threadId": "t005", "subject": "Any update?", "fromEmail": "user@client.example", "fromName": "Client User", "to": ["support@inboxops.test"], "cc": [], "bodyText": "Following up on my previous question. Any update? Please respond.", "sentAt": "2026-07-03T09:45:00.000Z", "receivedAt": "2026-07-03T09:45:10.000Z", "hasAttachments": false }],
+    "expected": { "category": "follow_up", "intent": "follow_up_no_response", "urgency": "high", "requiresReply": true, "ownerRole": "support", "ambiguityRisk": true, "nextAction": "respond_to_follow_up", "slaStatus": "overdue", "draftType": "customer_reply" },
+    "notes": "Customer follow-up language."
+  },
+  {
+    "id": "fx-006-reply-all-five",
+    "now": "2026-07-03T12:00:00.000Z",
+    "participants": { "internalDomains": ["inboxops.test"], "users": [{ "name": "Asha Sales", "email": "asha@inboxops.test", "role": "sales" }, { "name": "Ben Founder", "email": "ben@inboxops.test", "role": "founder" }, { "name": "Dev Ops", "email": "dev@inboxops.test", "role": "ops" }, { "name": "Cora Support", "email": "cora@inboxops.test", "role": "support" }, { "name": "Fin Lead", "email": "fin@inboxops.test", "role": "finance" }] },
+    "messages": [{ "id": "m006", "threadId": "t006", "subject": "Who owns next steps?", "fromEmail": "lead@globex.example", "fromName": "Globex Lead", "to": ["sales@inboxops.test"], "cc": ["asha@inboxops.test", "ben@inboxops.test", "dev@inboxops.test", "cora@inboxops.test", "fin@inboxops.test"], "bodyText": "Can you answer our security and pricing questions before Friday?", "sentAt": "2026-07-03T10:00:00.000Z", "receivedAt": "2026-07-03T10:00:05.000Z", "hasAttachments": false }],
+    "expected": { "category": "pricing_request", "intent": "request_pricing", "urgency": "high", "requiresReply": true, "ownerRole": "sales", "ambiguityRisk": true, "nextAction": "assign_owner", "slaStatus": "open", "draftType": "needs_input" },
+    "notes": "Reply-all ambiguity with five internal recipients."
+  },
+  {
+    "id": "fx-007-founder-copied",
+    "now": "2026-07-03T12:00:00.000Z",
+    "participants": { "internalDomains": ["inboxops.test"], "users": [{ "name": "Ben Founder", "email": "ben@inboxops.test", "role": "founder" }, { "name": "Asha Sales", "email": "asha@inboxops.test", "role": "sales" }] },
+    "messages": [{ "id": "m007", "threadId": "t007", "subject": "Interested in InboxOps", "fromEmail": "ceo@startup.example", "fromName": "Startup CEO", "to": ["ben@inboxops.test"], "cc": ["sales@inboxops.test"], "bodyText": "Ben, interested in a demo and commercial details. Who should we talk to?", "sentAt": "2026-07-03T11:00:00.000Z", "receivedAt": "2026-07-03T11:00:05.000Z", "hasAttachments": false }],
+    "expected": { "category": "sales_lead", "intent": "request_demo", "urgency": "medium", "requiresReply": true, "ownerRole": "sales", "ambiguityRisk": false, "nextAction": "schedule_demo", "slaStatus": "open", "draftType": "customer_reply" },
+    "notes": "Founder copied but sales should own."
+  },
+  {
+    "id": "fx-008-ops-blocker",
+    "now": "2026-07-03T12:00:00.000Z",
+    "participants": { "internalDomains": ["inboxops.test"], "users": [{ "name": "Dev Ops", "email": "dev@inboxops.test", "role": "ops" }] },
+    "messages": [{ "id": "m008", "threadId": "t008", "subject": "Go-live date", "fromEmail": "pm@client.example", "fromName": "Client PM", "to": ["support@inboxops.test"], "cc": [], "bodyText": "Please confirm the go-live delivery date so we can notify our team.", "sentAt": "2026-07-03T06:30:00.000Z", "receivedAt": "2026-07-03T06:30:05.000Z", "hasAttachments": false }],
+    "expected": { "category": "delivery_or_operations", "intent": "ask_delivery_timeline", "urgency": "medium", "requiresReply": true, "ownerRole": "ops", "ambiguityRisk": false, "nextAction": "get_delivery_date", "slaStatus": "open", "draftType": "needs_input" },
+    "notes": "Ops needs to provide date before customer reply."
+  },
+  {
+    "id": "fx-009-finance-blocker",
+    "now": "2026-07-03T12:00:00.000Z",
+    "participants": { "internalDomains": ["inboxops.test"], "users": [{ "name": "Fin Lead", "email": "fin@inboxops.test", "role": "finance" }] },
+    "messages": [{ "id": "m009", "threadId": "t009", "subject": "Payment terms", "fromEmail": "ap@buyer.example", "fromName": "Buyer AP", "to": ["sales@inboxops.test"], "cc": [], "bodyText": "Can you confirm payment terms for the annual plan?", "sentAt": "2026-07-03T09:00:00.000Z", "receivedAt": "2026-07-03T09:00:04.000Z", "hasAttachments": false }],
+    "expected": { "category": "payment_or_finance", "intent": "ask_payment_terms", "urgency": "medium", "requiresReply": true, "ownerRole": "finance", "ambiguityRisk": false, "nextAction": "get_payment_terms", "slaStatus": "open", "draftType": "needs_input" },
+    "notes": "Finance must provide terms."
+  },
+  {
+    "id": "fx-010-newsletter",
+    "now": "2026-07-03T12:00:00.000Z",
+    "participants": { "internalDomains": ["inboxops.test"], "users": [] },
+    "messages": [{ "id": "m010", "threadId": "t010", "subject": "Weekly newsletter", "fromEmail": "news@vendor.example", "fromName": "Vendor News", "to": ["sales@inboxops.test"], "cc": [], "bodyText": "This newsletter includes product updates and unsubscribe links.", "sentAt": "2026-07-03T08:00:00.000Z", "receivedAt": "2026-07-03T08:00:02.000Z", "hasAttachments": false }],
+    "expected": { "category": "newsletter_or_noise", "intent": "no_action_needed", "urgency": "low", "requiresReply": false, "ownerRole": "none", "ambiguityRisk": false, "nextAction": "close_as_noise", "slaStatus": "none", "draftType": "none" },
+    "notes": "Newsletter/noise."
+  },
+  {
+    "id": "fx-011-internal-fyi",
+    "now": "2026-07-03T12:00:00.000Z",
+    "participants": { "internalDomains": ["inboxops.test"], "users": [{ "name": "Asha Sales", "email": "asha@inboxops.test", "role": "sales" }] },
+    "messages": [{ "id": "m011", "threadId": "t011", "subject": "Internal FYI", "fromEmail": "asha@inboxops.test", "fromName": "Asha Sales", "to": ["team@inboxops.test"], "cc": [], "bodyText": "FYI only: I updated the handoff notes for tomorrow.", "sentAt": "2026-07-03T08:15:00.000Z", "receivedAt": "2026-07-03T08:15:00.000Z", "hasAttachments": false }],
+    "expected": { "category": "internal_only", "intent": "no_action_needed", "urgency": "low", "requiresReply": false, "ownerRole": "none", "ambiguityRisk": false, "nextAction": "close_internal", "slaStatus": "none", "draftType": "none" },
+    "notes": "Internal-only FYI."
+  },
+  {
+    "id": "fx-012-spam-vendor",
+    "now": "2026-07-03T12:00:00.000Z",
+    "participants": { "internalDomains": ["inboxops.test"], "users": [] },
+    "messages": [{ "id": "m012", "threadId": "t012", "subject": "Buy verified leads now", "fromEmail": "spam@leadblast.example", "fromName": "Lead Blast", "to": ["sales@inboxops.test"], "cc": [], "bodyText": "Limited offer. Buy cheap leads now. This vendor pitch is not relevant.", "sentAt": "2026-07-03T08:20:00.000Z", "receivedAt": "2026-07-03T08:20:01.000Z", "hasAttachments": false }],
+    "expected": { "category": "spam", "intent": "no_action_needed", "urgency": "low", "requiresReply": false, "ownerRole": "none", "ambiguityRisk": false, "nextAction": "close_as_noise", "slaStatus": "none", "draftType": "none" },
+    "notes": "Spam/vendor pitch."
+  },
+  {
+    "id": "fx-013-old-proposal",
+    "now": "2026-07-03T12:00:00.000Z",
+    "participants": { "internalDomains": ["inboxops.test"], "users": [{ "name": "Asha Sales", "email": "asha@inboxops.test", "role": "sales" }] },
+    "messages": [{ "id": "m013a", "threadId": "t013", "subject": "Re: Proposal", "fromEmail": "asha@inboxops.test", "fromName": "Asha Sales", "to": ["buyer@client.example"], "cc": [], "bodyText": "Sharing the proposal for review.", "sentAt": "2026-07-01T09:00:00.000Z", "receivedAt": "2026-07-01T09:00:00.000Z", "hasAttachments": true }, { "id": "m013b", "threadId": "t013", "subject": "Re: Proposal", "fromEmail": "buyer@client.example", "fromName": "Buyer", "to": ["asha@inboxops.test"], "cc": [], "bodyText": "Thanks. We reviewed the old proposal and have questions about next steps.", "sentAt": "2026-07-03T10:30:00.000Z", "receivedAt": "2026-07-03T10:30:04.000Z", "hasAttachments": false }],
+    "expected": { "category": "proposal_or_quote", "intent": "send_documents", "urgency": "medium", "requiresReply": true, "ownerRole": "sales", "ambiguityRisk": false, "nextAction": "reply_on_proposal", "slaStatus": "open", "draftType": "customer_reply" },
+    "notes": "Customer replied to old proposal."
+  },
+  {
+    "id": "fx-014-revised-quote",
+    "now": "2026-07-03T12:00:00.000Z",
+    "participants": { "internalDomains": ["inboxops.test"], "users": [{ "name": "Asha Sales", "email": "asha@inboxops.test", "role": "sales" }] },
+    "messages": [{ "id": "m014", "threadId": "t014", "subject": "Need revised quote", "fromEmail": "procurement@enterprise.example", "fromName": "Procurement", "to": ["sales@inboxops.test"], "cc": [], "bodyText": "Please send a revised quote for 40 seats and include any discount options.", "sentAt": "2026-07-03T09:10:00.000Z", "receivedAt": "2026-07-03T09:10:06.000Z", "hasAttachments": false }],
+    "expected": { "category": "proposal_or_quote", "intent": "request_pricing", "urgency": "medium", "requiresReply": true, "ownerRole": "sales", "ambiguityRisk": false, "nextAction": "prepare_revised_quote", "slaStatus": "open", "draftType": "needs_input" },
+    "notes": "Revised quote needs internal pricing."
+  },
+  {
+    "id": "fx-015-second-follow-up",
+    "now": "2026-07-03T12:00:00.000Z",
+    "participants": { "internalDomains": ["inboxops.test"], "users": [{ "name": "Cora Support", "email": "cora@inboxops.test", "role": "support" }] },
+    "messages": [{ "id": "m015a", "threadId": "t015", "subject": "Status request", "fromEmail": "manager@client.example", "fromName": "Client Manager", "to": ["support@inboxops.test"], "cc": [], "bodyText": "Can you share status?", "sentAt": "2026-07-02T09:00:00.000Z", "receivedAt": "2026-07-02T09:00:05.000Z", "hasAttachments": false }, { "id": "m015b", "threadId": "t015", "subject": "Re: Status request", "fromEmail": "manager@client.example", "fromName": "Client Manager", "to": ["support@inboxops.test"], "cc": [], "bodyText": "Checking in again. We are waiting for your reply.", "sentAt": "2026-07-03T07:30:00.000Z", "receivedAt": "2026-07-03T07:30:05.000Z", "hasAttachments": false }],
+    "expected": { "category": "follow_up", "intent": "follow_up_no_response", "urgency": "high", "requiresReply": true, "ownerRole": "support", "ambiguityRisk": true, "nextAction": "respond_to_follow_up", "slaStatus": "overdue", "draftType": "customer_reply" },
+    "notes": "Second customer follow-up."
+  },
+  {
+    "id": "fx-016-personal-email-lead",
+    "now": "2026-07-03T12:00:00.000Z",
+    "participants": { "internalDomains": ["inboxops.test"], "users": [{ "name": "Asha Sales", "email": "asha@inboxops.test", "role": "sales" }] },
+    "messages": [{ "id": "m016", "threadId": "t016", "subject": "Need demo from Gmail", "fromEmail": "founder.personal@gmail.example", "fromName": "Personal Founder", "to": ["sales@inboxops.test"], "cc": [], "bodyText": "I am founder at Nimbus. Can we schedule a demo for our support inbox?", "sentAt": "2026-07-03T09:40:00.000Z", "receivedAt": "2026-07-03T09:40:05.000Z", "hasAttachments": false }],
+    "expected": { "category": "sales_lead", "intent": "request_demo", "urgency": "medium", "requiresReply": true, "ownerRole": "sales", "ambiguityRisk": false, "nextAction": "schedule_demo", "slaStatus": "open", "draftType": "customer_reply" },
+    "notes": "Personal email but real intent."
+  },
+  {
+    "id": "fx-017-high-urgency-lead",
+    "now": "2026-07-03T12:00:00.000Z",
+    "participants": { "internalDomains": ["inboxops.test"], "users": [{ "name": "Asha Sales", "email": "asha@inboxops.test", "role": "sales" }] },
+    "messages": [{ "id": "m017", "threadId": "t017", "subject": "Urgent enterprise evaluation", "fromEmail": "revops@bigco.example", "fromName": "RevOps", "to": ["sales@inboxops.test"], "cc": [], "bodyText": "Urgent: we need pricing and a demo today for a high priority rollout.", "sentAt": "2026-07-03T09:00:00.000Z", "receivedAt": "2026-07-03T09:00:05.000Z", "hasAttachments": false }],
+    "expected": { "category": "pricing_request", "intent": "request_pricing", "urgency": "high", "requiresReply": true, "ownerRole": "sales", "ambiguityRisk": false, "nextAction": "sales_reply_with_pricing", "slaStatus": "open", "draftType": "needs_input" },
+    "notes": "Company domain high urgency lead."
+  },
+  {
+    "id": "fx-018-internal-no-answer",
+    "now": "2026-07-03T12:00:00.000Z",
+    "participants": { "internalDomains": ["inboxops.test"], "users": [{ "name": "Asha Sales", "email": "asha@inboxops.test", "role": "sales" }, { "name": "Dev Ops", "email": "dev@inboxops.test", "role": "ops" }, { "name": "Cora Support", "email": "cora@inboxops.test", "role": "support" }] },
+    "messages": [{ "id": "m018a", "threadId": "t018", "subject": "Need answer", "fromEmail": "buyer@client.example", "fromName": "Buyer", "to": ["sales@inboxops.test"], "cc": ["support@inboxops.test", "ops@inboxops.test"], "bodyText": "Can you answer whether implementation can start next week?", "sentAt": "2026-07-03T08:00:00.000Z", "receivedAt": "2026-07-03T08:00:05.000Z", "hasAttachments": false }, { "id": "m018b", "threadId": "t018", "subject": "Re: Need answer", "fromEmail": "asha@inboxops.test", "fromName": "Asha Sales", "to": ["dev@inboxops.test", "cora@inboxops.test"], "cc": [], "bodyText": "Can anyone check?", "sentAt": "2026-07-03T08:20:00.000Z", "receivedAt": "2026-07-03T08:20:00.000Z", "hasAttachments": false }, { "id": "m018c", "threadId": "t018", "subject": "Re: Need answer", "fromEmail": "dev@inboxops.test", "fromName": "Dev Ops", "to": ["asha@inboxops.test"], "cc": [], "bodyText": "Looping in team. Please advise.", "sentAt": "2026-07-03T08:45:00.000Z", "receivedAt": "2026-07-03T08:45:00.000Z", "hasAttachments": false }],
+    "expected": { "category": "customer_query", "intent": "request_status_update", "urgency": "medium", "requiresReply": true, "ownerRole": "support", "ambiguityRisk": true, "nextAction": "assign_owner", "slaStatus": "open", "draftType": "needs_input" },
+    "notes": "Multiple internal replies but nobody answers customer."
+  },
+  {
+    "id": "fx-019-document-attachment",
+    "now": "2026-07-03T12:00:00.000Z",
+    "participants": { "internalDomains": ["inboxops.test"], "users": [{ "name": "Asha Sales", "email": "asha@inboxops.test", "role": "sales" }] },
+    "messages": [{ "id": "m019", "threadId": "t019", "subject": "Please send documents", "fromEmail": "legal@client.example", "fromName": "Client Legal", "to": ["sales@inboxops.test"], "cc": [], "bodyText": "Can you send the security document attachment and latest order form?", "sentAt": "2026-07-03T10:10:00.000Z", "receivedAt": "2026-07-03T10:10:05.000Z", "hasAttachments": false }],
+    "expected": { "category": "customer_query", "intent": "send_documents", "urgency": "medium", "requiresReply": true, "ownerRole": "sales", "ambiguityRisk": false, "nextAction": "send_documents", "slaStatus": "open", "draftType": "needs_input" },
+    "notes": "Customer asks for document attachment."
+  },
+  {
+    "id": "fx-020-complaint-escalation",
+    "now": "2026-07-03T12:00:00.000Z",
+    "participants": { "internalDomains": ["inboxops.test"], "users": [{ "name": "Cora Support", "email": "cora@inboxops.test", "role": "support" }, { "name": "Ben Founder", "email": "ben@inboxops.test", "role": "founder" }] },
+    "messages": [{ "id": "m020", "threadId": "t020", "subject": "Escalation: broken process", "fromEmail": "director@customer.example", "fromName": "Customer Director", "to": ["support@inboxops.test"], "cc": ["ben@inboxops.test"], "bodyText": "Escalation required. We are unhappy with the broken process and need a manager response.", "sentAt": "2026-07-03T10:30:00.000Z", "receivedAt": "2026-07-03T10:30:05.000Z", "hasAttachments": false }],
+    "expected": { "category": "complaint", "intent": "complaint_escalation", "urgency": "critical", "requiresReply": true, "ownerRole": "support", "ambiguityRisk": false, "nextAction": "escalate_complaint", "slaStatus": "open", "draftType": "customer_reply" },
+    "notes": "Customer complaint needing escalation."
+  }
+]

@@ -1,0 +1,74 @@
+- generic [active] [ref=f3e1]:
+  - main [ref=f3e2]:
+    - link "← Back to dashboard" [ref=f3e3] [cursor=pointer]:
+      - /url: /
+    - generic [ref=f3e4]:
+      - generic [ref=f3e5]:
+        - paragraph [ref=f3e6]:
+          - strong [ref=f3e7]: Fixture/demo data only. No real inboxes. External sending disabled.
+        - heading "Who owns next steps?" [level=1] [ref=f3e8]
+        - paragraph [ref=f3e9]: pricing_request thread requiring assign_owner
+        - paragraph [ref=f3e10]: "Participants: external lead@globex.example; internal asha@inboxops.test, ben@inboxops.test, cora@inboxops.test, dev@inboxops.test, fin@inboxops.test, sales@inboxops.test"
+      - generic [ref=f3e11]:
+        - heading "Messages" [level=2] [ref=f3e12]
+        - article [ref=f3e13]:
+          - paragraph [ref=f3e14]:
+            - strong [ref=f3e15]: Globex Lead
+            - text: <lead@globex.example> · inbound_external · 2026-07-03T10:00:00.000Z
+          - paragraph [ref=f3e16]: Can you answer our security and pricing questions before Friday?
+      - generic [ref=f3e17]:
+        - generic [ref=f3e18]:
+          - heading "Classification" [level=2] [ref=f3e19]
+          - paragraph [ref=f3e20]:
+            - strong [ref=f3e21]: pricing_request
+            - text: / request_pricing
+          - paragraph [ref=f3e22]: "Urgency: high"
+          - paragraph [ref=f3e23]: "Requires reply: yes"
+          - paragraph [ref=f3e24]: "Confidence: 0.86"
+          - paragraph [ref=f3e25]: "Evidence: m006"
+        - generic [ref=f3e26]:
+          - heading "Owner / ambiguity" [level=2] [ref=f3e27]
+          - paragraph [ref=f3e28]:
+            - text: "Likely owner:"
+            - strong [ref=f3e29]: Asha Sales
+            - text: (sales)
+          - paragraph [ref=f3e30]: "Ambiguity: risk detected"
+          - paragraph [ref=f3e31]: Reply-all or follow-up ownership ambiguity requires explicit owner confirmation.
+          - paragraph [ref=f3e32]: "Evidence: m006"
+        - generic [ref=f3e33]:
+          - heading "SLA / action" [level=2] [ref=f3e34]
+          - paragraph [ref=f3e35]: "SLA: open"
+          - paragraph [ref=f3e36]: "Deadline: 2026-07-03T14:00:00.000Z"
+          - paragraph [ref=f3e37]:
+            - text: "Next action:"
+            - strong [ref=f3e38]: assign_owner
+          - list [ref=f3e39]:
+            - listitem [ref=f3e40]: "sales: Resolve missing input: pricing (blocked)"
+      - generic [ref=f3e41]:
+        - heading "App-internal draft" [level=2] [ref=f3e42]
+        - paragraph [ref=f3e43]:
+          - strong [ref=f3e44]: Fixture/demo data only. External sending disabled. Mock send only.
+        - paragraph [ref=f3e45]:
+          - text: "Status:"
+          - generic [ref=f3e46]: needs_input
+          - text: "Type: needs_input"
+        - paragraph [ref=f3e47]: Human approval is required even for mock send.
+        - generic [ref=f3e48]: "Internal nudge: Asha Sales needs pricing before a customer reply can be approved. Do not invent pricing, dates, terms, documents, or commitments."
+        - paragraph [ref=f3e49]: "Missing: pricing"
+        - paragraph [ref=f3e50]: Customer reply blocked until missing internal input is supplied.
+      - generic [ref=f3e51]:
+        - heading "Evidence-backed decision log" [level=2] [ref=f3e52]
+        - list [ref=f3e53]:
+          - listitem [ref=f3e54]:
+            - strong [ref=f3e55]: classification
+            - text: ": pricing_request/request_pricing · confidence 0.86 · evidence m006"
+          - listitem [ref=f3e56]:
+            - strong [ref=f3e57]: owner
+            - text: ": sales: Reply-all or follow-up ownership ambiguity requires explicit owner confirmation. · confidence 0.62 · evidence m006"
+          - listitem [ref=f3e58]:
+            - strong [ref=f3e59]: sla
+            - text: ": open · confidence 0.9 · evidence m006"
+          - listitem [ref=f3e60]:
+            - strong [ref=f3e61]: draft
+            - text: ": needs_input · confidence 0.9 · evidence m006"
+  - alert [ref=f3e62]
